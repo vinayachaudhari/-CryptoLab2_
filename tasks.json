@@ -1,0 +1,42 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build C++ core",
+      "type": "shell",
+      "command": "sh build.sh",
+      "windows": { "command": "build.bat" },
+      "group": "build",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Install Node packages",
+      "type": "shell",
+      "command": "npm install",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run C++ self-tests (45)",
+      "type": "shell",
+      "command": "./test_core",
+      "windows": { "command": ".\\test_core.exe" },
+      "dependsOn": "Build C++ core",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Node tests",
+      "type": "shell",
+      "command": "npm test",
+      "dependsOn": "Install Node packages",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Prepare (build + install)",
+      "dependsOn": ["Build C++ core", "Install Node packages"],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ]
+}
